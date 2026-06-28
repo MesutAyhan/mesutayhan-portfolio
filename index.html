@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mesut Ayhan — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --surface-1: #f5f5f3;
+      --surface-2: #ffffff;
+      --text-primary: #1a1a18;
+      --text-secondary: #5f5e5a;
+      --text-muted: #8f8e8a;
+      --text-accent: #185fa5;
+      --border: rgba(0,0,0,0.1);
+      --border-strong: rgba(0,0,0,0.18);
+      --border-accent: #b5d4f4;
+      --bg-accent: #e6f1fb;
+      --bg-success: #eaf3de;
+      --bg-pro: #eeedfe;
+      --bg-warning: #faeeda;
+      --bg-danger: #fcebeb;
+      --text-success: #3b6d11;
+      --text-pro: #534ab7;
+      --text-warning: #854f0b;
+      --fill-accent: #378add;
+      --on-accent: #ffffff;
+      --border-success: #c0dd97;
+      --border-pro: #afa9ec;
+      --border-warning: #fac775;
+      --radius: 8px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a18;
+        --surface-1: #242422;
+        --surface-2: #2c2c2a;
+        --text-primary: #f0efeb;
+        --text-secondary: #a8a7a3;
+        --text-muted: #6e6d6a;
+        --text-accent: #85b7eb;
+        --border: rgba(255,255,255,0.1);
+        --border-strong: rgba(255,255,255,0.18);
+        --border-accent: #0c447c;
+        --bg-accent: #042c53;
+        --bg-success: #173404;
+        --bg-pro: #26215c;
+        --bg-warning: #412402;
+        --bg-danger: #501313;
+        --text-success: #c0dd97;
+        --text-pro: #afa9ec;
+        --text-warning: #fac775;
+        --fill-accent: #185fa5;
+        --on-accent: #ffffff;
+        --border-success: #27500a;
+        --border-pro: #3c3489;
+        --border-warning: #633806;
+      }
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 0 4rem;
+    }
+
+    .hero { padding: 3.5rem 2.5rem 2.5rem; border-bottom: 0.5px solid var(--border); }
+
+    .hero-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; color: var(--text-accent);
+      letter-spacing: 0.08em; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .hero-tag::before {
+      content: ''; display: inline-block;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--fill-accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+    .hero-name { font-size: 44px; font-weight: 700; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+
+    .hero-title { font-family: 'JetBrains Mono', monospace; font-size: 15px; color: var(--text-secondary); margin-bottom: 1.5rem; }
+    .hero-title span { color: var(--text-accent); }
+
+    .hero-desc { font-size: 15px; color: var(--text-secondary); max-width: 560px; line-height: 1.75; margin-bottom: 1.75rem; }
+
+    .hero-links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .link-btn {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px; font-weight: 500;
+      padding: 8px 15px; border-radius: var(--radius);
+      border: 0.5px solid var(--border-strong);
+      background: var(--surface-2); color: var(--text-primary);
+      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
+      text-decoration: none; transition: background 0.15s;
+    }
+
+    .link-btn:hover { background: var(--surface-1); }
+    .link-btn.accent { background: var(--fill-accent); color: var(--on-accent); border-color: transparent; }
+    .link-btn.accent:hover { opacity: 0.9; }
+
+    .section { padding: 2.25rem 2.5rem; border-bottom: 0.5px solid var(--border); }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px; color: var(--text-muted);
+      letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .skill-chip {
+      font-size: 13px; font-weight: 500; padding: 5px 13px;
+      border-radius: 20px; border: 0.5px solid var(--border);
+      background: var(--surface-1); color: var(--text-primary);
+    }
+
+    .skill-chip.main { background: var(--bg-accent); border-color: var(--border-accent); color: var(--text-accent); }
+
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+
+    .proj-card {
+      background: var(--surface-2); border: 0.5px solid var(--border);
+      border-radius: 12px; padding: 1.35rem; transition: border-color 0.15s;
+    }
+
+    .proj-card:hover { border-color: var(--border-accent); }
+
+    .proj-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.85rem; gap: 8px; }
+
+    .proj-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+
+    .proj-badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; padding: 3px 9px; border-radius: 20px; font-weight: 500; }
+
+    .badge-fe { background: var(--bg-accent); color: var(--text-accent); border: 0.5px solid var(--border-accent); }
+    .badge-fs { background: var(--bg-success); color: var(--text-success); border: 0.5px solid var(--border-success); }
+    .badge-mobile { background: var(--bg-pro); color: var(--text-pro); border: 0.5px solid var(--border-pro); }
+    .badge-game { background: var(--bg-warning); color: var(--text-warning); border: 0.5px solid var(--border-warning); }
+
+    .proj-name { font-size: 15px; font-weight: 700; margin-bottom: 6px; line-height: 1.3; }
+    .proj-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 0.85rem; }
+
+    .proj-stack { display: flex; flex-wrap: wrap; gap: 5px; }
+
+    .stack-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px; padding: 2px 8px; border-radius: 4px;
+      background: var(--surface-1); border: 0.5px solid var(--border); color: var(--text-muted);
+    }
+
+    .exp-list { display: flex; flex-direction: column; gap: 22px; }
+
+    .exp-item { display: grid; grid-template-columns: 115px 1fr; gap: 18px; align-items: start; }
+
+    .exp-period { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); padding-top: 2px; line-height: 1.6; }
+
+    .exp-role { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .exp-company { font-size: 13px; color: var(--text-accent); margin-bottom: 7px; }
+
+    .exp-bullets { padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 5px; }
+
+    .exp-bullets li { font-size: 12.5px; color: var(--text-secondary); line-height: 1.65; padding-left: 14px; position: relative; }
+    .exp-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--text-accent); font-weight: 700; }
+
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+
+    .edu-card { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 1rem 1.1rem; }
+    .edu-school { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .edu-degree { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; line-height: 1.45; }
+    .edu-period { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--text-muted); }
+
+    .lang-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .lang-card { background: var(--surface-1); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 10px 18px; }
+    .lang-name { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+    .lang-level { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-muted); }
+
+    .contact-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .contact-item {
+      display: flex; align-items: center; gap: 7px;
+      font-size: 13px; color: var(--text-secondary);
+      padding: 7px 13px; border-radius: var(--radius);
+      border: 0.5px solid var(--border); background: var(--surface-1);
+      text-decoration: none;
+    }
+
+    .contact-item i { color: var(--text-accent); font-size: 16px; }
+
+    @media (max-width: 600px) {
+      .hero { padding: 2rem 1.25rem 2rem; }
+      .section { padding: 1.75rem 1.25rem; }
+      .hero-name { font-size: 32px; }
+      .exp-item { grid-template-columns: 1fr; gap: 4px; }
+      .exp-period { font-size: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <div class="hero-tag">available for work · antalya, türkiye</div>
+    <div class="hero-name">Mesut Ayhan</div>
+    <div class="hero-title">Frontend → <span>Full-Stack</span> Developer</div>
+    <div class="hero-desc">Bilgisayar mühendisi. Otel ve konaklama sektöründe yüksek performanslı web projeleri geliştirdim. Şimdi ASP.NET Core ve PostgreSQL ile full-stack'e geçiyorum. Temiz mimari, çalışan ürünler.</div>
+    <div class="hero-links">
+      <a href="https://www.linkedin.com/in/mesutayhan/" class="link-btn accent" target="_blank">
+        <i class="ti ti-brand-linkedin"></i> LinkedIn
+      </a>
+      <a href="mailto:mesutayhan1907@gmail.com" class="link-btn">
+        <i class="ti ti-mail"></i> mesutayhan1907@gmail.com
+      </a>
+      <a href="tel:+905419744823" class="link-btn">
+        <i class="ti ti-phone"></i> +90 541 974 48 23
+      </a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">// skills</div>
+    <div class="skills-grid">
+      <span class="skill-chip main">Vue.js / Nuxt.js</span>
+      <span class="skill-chip main">ASP.NET Core Web API</span>
+      <span class="skill-chip main">C# / .NET</span>
+      <span class="skill-chip main">React Native</span>
+      <span class="skill-chip main">Entity Framework Core</span>
+      <span class="skill-chip main">PostgreSQL / SQL</span>
+      <span class="skill-chip">JavaScript / TypeScript</span>
+      <span class="skill-chip">Vuex / Pinia</span>
+      <span class="skill-chip">Bootstrap 5 / Vuetify</span>
+      <span class="skill-chip">HTML / CSS</span>
+      <span class="skill-chip">JWT Auth</span>
+      <span class="skill-chip">REST API</span>
+      <span class="skill-chip">Git / GitHub / GitLab</span>
+      <span class="skill-chip">OOP / SOLID</span>
+      <span class="skill-chip">n-layer Architecture</span>
+      <span class="skill-chip">Repository Pattern</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">// projects</div>
+    <div class="projects-grid">
+
+      <div class="proj-card">
+        <div class="proj-header">
+          <div class="proj-icon" style="background:var(--bg-success)">🏠</div>
+          <span class="proj-badge badge-fs">Full-Stack</span>
+        </div>
+        <div class="proj-name">Real Estate API</div>
+        <div class="proj-desc">JWT kimlik doğrulamalı, 4 katmanlı mimariyle inşa edilmiş tam kapsamlı gayrimenkul yönetim API'si. Akademik bitirme projesi.</div>
+        <div class="proj-stack">
+          <span class="stack-tag">.NET 8</span>
+          <span class="stack-tag">EF Core</span>
+          <span class="stack-tag">PostgreSQL</span>
+          <span class="stack-tag">JWT</span>
+          <span class="stack-tag">Repository Pattern</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-header">
+          <div class="proj-icon" style="background:var(--bg-pro)">🎮</div>
+          <span class="proj-badge badge-mobile">Mobile</span>
+        </div>
+        <div class="proj-name">Clutch or Choke</div>
+        <div class="proj-desc">Gaming kliplerini TikTok tarzında swipe ile oylamanı sağlayan mobil uygulama. Anlık oy sistemi ve içerik akışı.</div>
+        <div class="proj-stack">
+          <span class="stack-tag">React Native</span>
+          <span class="stack-tag">Node.js</span>
+          <span class="stack-tag">PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-header">
+          <div class="proj-icon" style="background:var(--bg-warning)">⚡</div>
+          <span class="proj-badge badge-game">Game</span>
+        </div>
+        <div class="proj-name">Fall & Dodge</div>
+        <div class="proj-desc">Minimalist 2D engel kaçırma oyunu. Sade tasarım, hızlı refleks odağı. React Native ile tamamen mobil.</div>
+        <div class="proj-stack">
+          <span class="stack-tag">React Native</span>
+          <span class="stack-tag">Game Logic</span>
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-header">
+          <div class="proj-icon" style="background:var(--bg-accent)">🏨</div>
+          <span class="proj-badge badge-fe">Frontend</span>
+        </div>
+        <div class="proj-name">Sevais — Hospitality Platform</div>
+        <div class="proj-desc">Cosmos Theatre, Nirvana Hotels ve Crystal Hotels siteleri dahil otel ve konaklama sektörüne özel yüksek performanslı web platformları.</div>
+        <div class="proj-stack">
+          <span class="stack-tag">Nuxt.js</span>
+          <span class="stack-tag">Vuex</span>
+          <span class="stack-tag">Bootstrap 5</span>
+          <span class="stack-tag">Vuetify</span>
+          <span class="stack-tag">Custom CMS</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">// experience</div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div class="exp-period">08/2022<br>08/2023</div>
+        <div class="exp-content">
+          <div class="exp-role">Front-end Developer</div>
+          <div class="exp-company">Sevais Tech</div>
+          <ul class="exp-bullets">
+            <li>Cosmos Theatre, Nirvana Hotels ve Crystal Hotels sitelerini Nuxt.js ve Vuex ile geliştirdim.</li>
+            <li>Custom CMS entegrasyonuyla dinamik veri akışı implementasyonu.</li>
+            <li>Bootstrap ve Vuetify ile responsive, çok cihazlı UI geliştirme.</li>
+            <li>UX/UI tasarımcılarıyla birlikte çalışarak tasarımları fonksiyonel web uygulamalarına dönüştürdüm.</li>
+            <li>Git, GitHub ve GitLab ile versiyon kontrolü ve takım iş birliği.</li>
+            <li>Cross-browser testing ile tutarlı görüntü sağlandı.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">08/2021<br>07/2022</div>
+        <div class="exp-content">
+          <div class="exp-role">IT Specialist</div>
+          <div class="exp-company">Galeri Kristal Tur. Ins. Paz. ve Tic. A.Ş · Antalya</div>
+          <ul class="exp-bullets">
+            <li>Müşteri teknik sorunlarını zamanında ve doğru çözümle kapattım.</li>
+            <li>Trouble ticketing sistemiyle arıza tespiti, tanı ve onarım dokümantasyonu.</li>
+            <li>Donanım kurulumu, yazılım yapılandırması ve uzak masaüstü desteği.</li>
+            <li>Müşteri çağrı kuyruğunu yöneterek zamanında yanıt süresi sağlandı.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">02/2021<br>03/2021</div>
+        <div class="exp-content">
+          <div class="exp-role">Intern</div>
+          <div class="exp-company">Simbiyoz Bilişim · Ankara</div>
+          <ul class="exp-bullets">
+            <li>Yazılım geliştirme süreçlerine ilk profesyonel adım.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-period">06/2018<br>07/2018</div>
+        <div class="exp-content">
+          <div class="exp-role">Intern</div>
+          <div class="exp-company">Galeri Kristal · Antalya</div>
+          <ul class="exp-bullets">
+            <li>IT altyapısı ve teknik destek süreçlerine giriş.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">// education & training</div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-school">Süleyman Demirel Üniversitesi</div>
+        <div class="edu-degree">Lisans · Bilgisayar Mühendisliği</div>
+        <div class="edu-period">2014 – 2021</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-school">Acunmedya Akademi</div>
+        <div class="edu-degree">Back-end Eğitimi</div>
+        <div class="edu-period">09/2025 – 01/2026</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-school">Patika.dev</div>
+        <div class="edu-degree">Fimple .NET Bootcamp</div>
+        <div class="edu-period">11/2023</div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-school">Yowa Academy</div>
+        <div class="edu-degree">C# & OOP · ASP.NET Core Web API</div>
+        <div class="edu-period">09/2025 – 12/2025</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">// languages</div>
+    <div class="lang-row">
+      <div class="lang-card">
+        <div class="lang-name">Türkçe</div>
+        <div class="lang-level">Anadil</div>
+      </div>
+      <div class="lang-card">
+        <div class="lang-name">İngilizce</div>
+        <div class="lang-level">B1 — Bağımsız Kullanıcı</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="border-bottom:none">
+    <div class="section-label">// contact</div>
+    <div class="contact-row">
+      <a href="mailto:mesutayhan1907@gmail.com" class="contact-item">
+        <i class="ti ti-mail"></i> mesutayhan1907@gmail.com
+      </a>
+      <a href="tel:+905419744823" class="contact-item">
+        <i class="ti ti-phone"></i> +90 541 974 48 23
+      </a>
+      <div class="contact-item">
+        <i class="ti ti-map-pin"></i> Antalya, Türkiye
+      </div>
+      <a href="https://www.linkedin.com/in/mesutayhan/" class="contact-item" target="_blank">
+        <i class="ti ti-brand-linkedin"></i> linkedin.com/in/mesutayhan
+      </a>
+    </div>
+  </div>
+
+</body>
+</html>
